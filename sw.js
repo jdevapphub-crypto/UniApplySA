@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "uniapply-sa-v1";
+const CACHE_NAME = "uniapply-sa-v2";
 const BASE = "/UniApplySA/";
 
 const APP_FILES = [
