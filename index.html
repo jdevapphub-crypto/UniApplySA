@@ -738,6 +738,28 @@
         padding: 10px 5px;
       }
     }
+    #installAppBtn {
+  position: fixed;
+  right: 18px;
+  bottom: 85px; /* sits just above the bottom nav */
+  z-index: 1100;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #f4c46d, #e8a52d);
+  color: #172f4a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(0,0,0,.18);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#installAppBtn[hidden] {
+  display: none;
+}
   </style>
 </head>
 
@@ -1437,6 +1459,34 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+  <!-- Floating install button -->
+  <button id="installAppBtn" hidden>
+    <i class="fas fa-download"></i> Install UniApply SA
+  </button>
 
+  <script>
+    let deferredInstallPrompt;
+    const installButton = document.getElementById("installAppBtn");
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButton.hidden = false;
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installButton.hidden = true;
+    });
+  </script>
 </body>
 </html>
